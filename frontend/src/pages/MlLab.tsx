@@ -33,9 +33,9 @@ export default function MlLab() {
               actions={m && <StatusBadge status={m.status} testId={`model-status-${t.task}`} />}>
               {m ? <div>
                 <div className="grid grid-cols-2 gap-2">{Object.entries(m.metrics).map(([k, v]) => (
-                  <div key={k} className="rounded border border-[#1E293B] bg-[#0E131D] px-2 py-1.5"><p className="font-mono text-[9px] uppercase text-slate-500">{k.replace(/_/g, " ")}</p>
-                    <p className="font-mono text-sm text-slate-100">{v}{m.previous_metrics && typeof m.previous_metrics[k] === "number" && typeof v === "number" && m.previous_metrics[k] !== v && <span className="ml-1 text-[10px] text-slate-500">(was {m.previous_metrics[k]})</span>}</p></div>))}</div>
-                {m.extra.segments && <div className="mt-3 space-y-1">{m.extra.segments.map((s) => <p key={s.cluster} className="font-mono text-[10px] text-slate-400">{s.segment}: {s.customers} cust · ${s.avg_revenue} avg</p>)}</div>}
+                  <div key={k} className="rounded border border-slate-200 bg-slate-50 px-2 py-1.5"><p className="font-mono text-[9px] uppercase text-slate-500">{k.replace(/_/g, " ")}</p>
+                    <p className="font-mono text-sm text-slate-900">{v}{m.previous_metrics && typeof m.previous_metrics[k] === "number" && typeof v === "number" && m.previous_metrics[k] !== v && <span className="ml-1 text-[10px] text-slate-500">(was {m.previous_metrics[k]})</span>}</p></div>))}</div>
+                {m.extra.segments && <div className="mt-3 space-y-1">{m.extra.segments.map((s) => <p key={s.cluster} className="font-mono text-[10px] text-slate-600">{s.segment}: {s.customers} cust · ${s.avg_revenue} avg</p>)}</div>}
                 <p className="mt-3 font-mono text-[10px] text-slate-500">v{m.version} · {m.trained_on.rows} rows · {fmtTime(m.trained_at)}</p>
                 <p className="font-mono text-[10px] text-slate-500" data-testid={`model-drift-${t.task}`}>drift: {m.drift_latest ? `${m.drift_latest.status} · score ${m.drift_latest.overall_psi}` : "not checked"}</p>
               </div> : <Empty text="Not trained yet." />}
@@ -49,9 +49,9 @@ export default function MlLab() {
       </div>
       <Panel className="mt-5" title="Drift monitoring log" subtitle="PSI > 0.10 watch · > 0.25 drifted (forecast uses σ-shift ×0.1)" testId="drift-log-panel">
         {drift.data?.length ? drift.data.map((d) => (
-          <div key={d.id} className="flex flex-wrap items-center gap-3 border-b border-[#1E293B]/60 py-1.5 font-mono text-[11px]" data-testid="drift-row">
-            <StatusBadge status={d.status} /><span className="text-slate-300">{models.data?.find((m) => m.id === d.model_id)?.name ?? d.model_id.slice(0, 8)}</span>
-            <span className="text-slate-500">score {d.overall_psi}</span><span className="truncate text-slate-600">{Object.entries(d.psi_by_feature).map(([k, v]) => `${k}:${v}`).join(" ")}</span><span className="ml-auto text-slate-600">{fmtTime(d.at)}</span>
+          <div key={d.id} className="flex flex-wrap items-center gap-3 border-b border-slate-100 py-1.5 font-mono text-[11px]" data-testid="drift-row">
+            <StatusBadge status={d.status} /><span className="text-slate-700">{models.data?.find((m) => m.id === d.model_id)?.name ?? d.model_id.slice(0, 8)}</span>
+            <span className="text-slate-500">score {d.overall_psi}</span><span className="truncate text-slate-500">{Object.entries(d.psi_by_feature).map(([k, v]) => `${k}:${v}`).join(" ")}</span><span className="ml-auto text-slate-500">{fmtTime(d.at)}</span>
           </div>)) : <Empty text="No drift checks yet." />}
       </Panel>
     </div>

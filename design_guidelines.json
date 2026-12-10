@@ -1,249 +1,293 @@
 {
-  "project_name": "DATAFORGE — Enterprise Data Simulation & Intelligence System",
-  "app_type": "hybrid_fullstack enterprise dashboard",
-  "design_archetype": "High-Precision Swiss Data Forge & Command Center (Archetype 4 + Tactical Dark Precision)",
-  "emotional_tone": "Mission-critical authority, scientific depth, cybernetic precision, high-density data legibility",
-  "theme": "dark_primary_with_light_support",
-  "entry_surfaces": {
-    "/": "split hero — brand + live simulation heartbeat left, seeded enterprise telemetry & digital twin preview right",
-    "/factory": "dense parameter command console — scenario & distribution controls top/left, live generation streaming telemetry & history right",
-    "/pipelines": "medallion tier architecture flow — bronze/silver/gold status ribbon top, live data stream & lineage matrix below",
-    "/kpis": "executive command grid — high-density KPI cards with micro sparklines top, multi-metric financial & operational breakdown below",
-    "/twin": "live enterprise digital twin — real-time event ticker & entity topology visualizer left, dynamic node health & KPI impact stream right",
-    "/simulator": "what-if scenario split workspace — baseline parameters vs perturbed scenario matrix left, real-time diff analytics & outcome forecasting right",
-    "/xai": "explainable AI anomaly workbench — anomaly queue & confidence scoring left, multi-modal evidence tree & facts-vs-hypotheses panel right",
-    "/knowledge-graph": "interactive entity graph canvas — node filter & depth controls top, force-directed relationship canvas with impact radius inspector right",
-    "/ml-lab": "self-evolving ML registry — active model training matrix left, drift radar, ROC curves & feature importance telemetry right",
-    "/dataops": "autonomous DataOps agent command center — agent status deck top, approval-gated action queue with impact previews & audit trail below",
-    "/governance": "compliance & lineage audit suite — catalog schema viewer left, fault injection sandbox & immutable audit log right",
-    "/login": "branded split login — mission-critical data forge positioning panel left, high-contrast credential form right",
-    "/register": "branded split register — enterprise access tier positioning panel left, operator provisioning form right"
-  },
-  "typography": {
-    "font_family_heading": "Sora Variable, sans-serif",
-    "font_family_body": "DM Sans Variable, sans-serif",
-    "font_family_mono": "JetBrains Mono Variable, monospace",
-    "import_statements": [
-      "@import \"@fontsource-variable/sora\";",
-      "@import \"@fontsource-variable/dm-sans\";",
-      "@import \"@fontsource-variable/jetbrains-mono\";"
-    ],
-    "scale_px": {
-      "display": 56,
-      "h1": 40,
-      "h2": 28,
-      "h3": 20,
-      "h4": 16,
-      "body": 14,
-      "caption": 12
-    },
-    "letter_spacing": {
-      "display": "-0.03em",
-      "headings": "-0.02em",
-      "labels": "0.12em",
-      "mono_data": "-0.01em"
-    }
+  "theme_strategy": {
+    "concept": "Medium-Light Enterprise Precision (Warm Slate & Indigo Aura)",
+    "description": "Sophisticated medium-light SaaS theme avoiding stark pure-white glare and murky dark-mode gloom. Utilizes a soft tinted slate-gray canvas (#F1F5F9 to #F8FAFC), crisp elevated white/soft-tinted panel surfaces with subtle 1px border definition, refined indigo/violet-blue gradients for active states and primary CTAs, and soft tonal badge pills for high data density.",
+    "polarity": "medium-light",
+    "tone": "Enterprise Intelligence, Precision, Calm Authority"
   },
   "colors": {
     "surfaces": [
       {
         "name": "page",
         "kind": "solid",
-        "bg": "#0B0E14",
-        "on_bg": "#E2E8F0",
-        "on_bg_muted": "#94A3B8"
+        "bg": "#F1F5F9",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#475569",
+        "roles": {
+          "link": "#4338CA",
+          "error": "#B91C1C",
+          "success": "#15803D",
+          "warning": "#B45309",
+          "info": "#0369A1"
+        }
+      },
+      {
+        "name": "page_gradient",
+        "kind": "gradient",
+        "contrast_against": "#F1F5F9",
+        "guarantee": "background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 50%, #E2E8F0 100%)",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#475569"
+      },
+      {
+        "name": "sidebar",
+        "kind": "gradient",
+        "contrast_against": "#F8FAFC",
+        "guarantee": "background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 60%, #EEF2F6 100%); border-right: 1px solid #CBD5E1",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#64748B",
+        "roles": {
+          "nav_active_bg": "linear-gradient(135deg, #4F46E5 0%, #6366F1 100%)",
+          "nav_active_text": "#FFFFFF",
+          "nav_hover_bg": "#EDF2F7",
+          "nav_hover_text": "#0F172A",
+          "group_label": "#64748B"
+        }
+      },
+      {
+        "name": "top_status_bar",
+        "kind": "glass",
+        "contrast_against": "#FFFFFF",
+        "guarantee": "background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid #E2E8F0",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#64748B"
       },
       {
         "name": "panel",
         "kind": "solid",
-        "bg": "#121824",
-        "on_bg": "#F8FAFC",
-        "on_bg_muted": "#A0ABBA",
+        "bg": "#FFFFFF",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#64748B",
         "roles": {
-          "border": "#1E293B",
-          "border_highlight": "#334155",
-          "link": "#38BDF8",
-          "error": "#F87171",
-          "warning": "#FBBF24",
-          "success": "#34D399",
-          "info": "#60A5FA"
+          "border": "#E2E8F0",
+          "border_hover": "#CBD5E1"
         }
       },
       {
-        "name": "panel_secondary",
-        "kind": "solid",
-        "bg": "#182234",
-        "on_bg": "#F1F5F9",
-        "on_bg_muted": "#94A3B8"
-      },
-      {
-        "name": "hero",
-        "kind": "gradient",
-        "contrast_against": "#080B10",
-        "guarantee": "scrim: linear-gradient(180deg, rgba(11,14,20,0.92) 0%, rgba(18,24,36,0.98) 100%)",
-        "on_bg": "#F8FAFC",
-        "on_bg_muted": "#A0ABBA",
-        "roles": {
-          "link": "#38BDF8",
-          "accent_highlight": "#0284C7"
-        }
-      },
-      {
-        "name": "glass_header",
-        "kind": "glass",
-        "contrast_against": "#0B0E14",
-        "guarantee": "backdrop-blur-xl bg-[#0B0E14]/85 border-b border-[#1E293B]/80",
-        "on_bg": "#F8FAFC",
-        "on_bg_muted": "#94A3B8"
-      },
-      {
-        "name": "badge_bronze",
-        "kind": "solid",
-        "bg": "#2A1810",
-        "on_bg": "#FB923C",
-        "on_bg_muted": "#FDBA74"
-      },
-      {
-        "name": "badge_silver",
-        "kind": "solid",
-        "bg": "#1E293B",
-        "on_bg": "#CBD5E1",
-        "on_bg_muted": "#94A3B8"
-      },
-      {
-        "name": "badge_gold",
-        "kind": "solid",
-        "bg": "#261E08",
-        "on_bg": "#FACC15",
-        "on_bg_muted": "#FEF08A"
-      },
-      {
-        "name": "badge_agent_active",
-        "kind": "solid",
-        "bg": "#062820",
-        "on_bg": "#34D399",
-        "on_bg_muted": "#6EE7B7"
-      },
-      {
-        "name": "badge_anomaly_critical",
-        "kind": "solid",
-        "bg": "#2F1212",
-        "on_bg": "#F87171",
-        "on_bg_muted": "#FCA5A5"
-      },
-      {
-        "name": "inverse",
+        "name": "surface_2",
         "kind": "solid",
         "bg": "#F8FAFC",
         "on_bg": "#0F172A",
-        "on_bg_muted": "#475569"
+        "on_bg_muted": "#64748B",
+        "roles": {
+          "border": "#E2E8F0"
+        }
+      },
+      {
+        "name": "badge_success",
+        "kind": "solid",
+        "bg": "#DCFCE7",
+        "on_bg": "#15803D",
+        "on_bg_muted": "#166534"
+      },
+      {
+        "name": "badge_danger",
+        "kind": "solid",
+        "bg": "#FEE2E2",
+        "on_bg": "#B91C1C",
+        "on_bg_muted": "#991B1B"
+      },
+      {
+        "name": "badge_warning",
+        "kind": "solid",
+        "bg": "#FEF3C7",
+        "on_bg": "#B45309",
+        "on_bg_muted": "#92400E"
+      },
+      {
+        "name": "badge_info",
+        "kind": "solid",
+        "bg": "#E0F2FE",
+        "on_bg": "#0369A1",
+        "on_bg_muted": "#075985"
+      },
+      {
+        "name": "badge_neutral",
+        "kind": "solid",
+        "bg": "#F1F5F9",
+        "on_bg": "#334155",
+        "on_bg_muted": "#64748B"
+      },
+      {
+        "name": "badge_purple",
+        "kind": "solid",
+        "bg": "#F3E8FF",
+        "on_bg": "#6B21A8",
+        "on_bg_muted": "#581C87"
       }
     ],
-    "accent": "#0284C7",
+    "accent": "#4F46E5",
     "on_accent": "#FFFFFF",
-    "accent_cyan": "#06B6D4",
-    "accent_emerald": "#10B981",
-    "accent_amber": "#F59E0B",
-    "accent_rose": "#F43F5E",
-    "accent_indigo": "#6366F1"
+    "primary_gradient": "linear-gradient(135deg, #4338CA 0%, #4F46E5 50%, #6366F1 100%)",
+    "primary_gradient_hover": "linear-gradient(135deg, #3730A3 0%, #4338CA 50%, #4F46E5 100%)",
+    "kpi_accent_gradients": {
+      "indigo": "linear-gradient(135deg, #4F46E5 0%, #818CF8 100%)",
+      "emerald": "linear-gradient(135deg, #059669 0%, #34D399 100%)",
+      "amber": "linear-gradient(135deg, #D97706 0%, #FBBF24 100%)",
+      "rose": "linear-gradient(135deg, #E11D48 0%, #FB7185 100%)",
+      "cyan": "linear-gradient(135deg, #0891B2 0%, #38BDF8 100%)",
+      "purple": "linear-gradient(135deg, #7C3AED 0%, #A78BFA 100%)"
+    },
+    "tokens": {
+      "background": "#F1F5F9",
+      "foreground": "#0F172A",
+      "card": "#FFFFFF",
+      "card_foreground": "#0F172A",
+      "popover": "#FFFFFF",
+      "popover_foreground": "#0F172A",
+      "primary": "#4F46E5",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#F1F5F9",
+      "secondary_foreground": "#1E293B",
+      "muted": "#F8FAFC",
+      "muted_foreground": "#64748B",
+      "accent": "#EEF2FF",
+      "accent_foreground": "#312E81",
+      "destructive": "#DC2626",
+      "destructive_foreground": "#FFFFFF",
+      "border": "#E2E8F0",
+      "input": "#E2E8F0",
+      "ring": "#6366F1"
+    }
   },
-  "layout_and_navigation": {
-    "nav_structure": {
-      "type": "collapsible_sidebar_with_command_bar",
-      "sidebar_width": "260px",
-      "collapsed_width": "68px",
-      "sections": [
-        {
-          "title": "DATA ENGINES",
-          "items": [
-            { "name": "Overview & Live Twin", "path": "/", "icon": "Activity", "test_id": "nav-item-overview" },
-            { "name": "Synthetic Factory", "path": "/factory", "icon": "Cpu", "test_id": "nav-item-factory", "badge": "LIVE" },
-            { "name": "Medallion Pipelines", "path": "/pipelines", "icon": "Layers", "test_id": "nav-item-pipelines" },
-            { "name": "Executive KPIs", "path": "/kpis", "icon": "BarChart3", "test_id": "nav-item-kpis" }
-          ]
-        },
-        {
-          "title": "INTELLIGENCE & AI",
-          "items": [
-            { "name": "What-If Simulator", "path": "/simulator", "icon": "Sliders", "test_id": "nav-item-simulator" },
-            { "name": "XAI Investigations", "path": "/xai", "icon": "ShieldAlert", "test_id": "nav-item-xai" },
-            { "name": "Knowledge Graph", "path": "/knowledge-graph", "icon": "Share2", "test_id": "nav-item-knowledge-graph" },
-            { "name": "ML Laboratory", "path": "/ml-lab", "icon": "FlaskConical", "test_id": "nav-item-ml-lab" }
-          ]
-        },
-        {
-          "title": "OPERATIONS & CONTROL",
-          "items": [
-            { "name": "Autonomous DataOps", "path": "/dataops", "icon": "Bot", "test_id": "nav-item-dataops", "badge": "2 Pending" },
-            { "name": "Governance & Lineage", "path": "/governance", "icon": "FileCheck", "test_id": "nav-item-governance" }
-          ]
-        }
-      ],
-      "top_bar": {
-        "features": [
-          "System Status Indicator (Healthy / Streaming)",
-          "Global Quick-Simulation Trigger Button",
-          "Active Scenario Switcher dropdown",
-          "Real-time Generation Counter (Events/sec)",
-          "Pending Agent Action Notifications Badge",
-          "User Profile / Operator Session"
-        ]
+  "chart_palette": {
+    "series": [
+      "#4F46E5",
+      "#0EA5E9",
+      "#10B981",
+      "#F59E0B",
+      "#EC4899",
+      "#8B5CF6",
+      "#14B8A6",
+      "#F43F5E"
+    ],
+    "area_gradients": [
+      {
+        "id": "colorIndigo",
+        "start": "rgba(79, 70, 229, 0.35)",
+        "end": "rgba(79, 70, 229, 0.02)"
+      },
+      {
+        "id": "colorSky",
+        "start": "rgba(14, 165, 233, 0.35)",
+        "end": "rgba(14, 165, 233, 0.02)"
+      },
+      {
+        "id": "colorEmerald",
+        "start": "rgba(16, 185, 129, 0.35)",
+        "end": "rgba(16, 185, 129, 0.02)"
+      },
+      {
+        "id": "colorAmber",
+        "start": "rgba(245, 158, 11, 0.35)",
+        "end": "rgba(245, 158, 11, 0.02)"
       }
+    ],
+    "grid_stroke": "#E2E8F0",
+    "tooltip_bg": "#FFFFFF",
+    "tooltip_border": "#CBD5E1",
+    "tooltip_text": "#0F172A"
+  },
+  "graph_node_palette": {
+    "source_system": "#4F46E5",
+    "pipeline": "#0EA5E9",
+    "medallion_bronze": "#B45309",
+    "medallion_silver": "#64748B",
+    "medallion_gold": "#D97706",
+    "twin_entity": "#7C3AED",
+    "ml_model": "#EC4899",
+    "anomaly_node": "#DC2626",
+    "agent_node": "#059669",
+    "canvas_bg": "#F8FAFC",
+    "edge_color": "#CBD5E1",
+    "edge_highlight": "#6366F1"
+  },
+  "typography": {
+    "font_family_heading": "'Manrope Variable', sans-serif",
+    "font_family_body": "'Plus Jakarta Sans Variable', sans-serif",
+    "font_family_mono": "'JetBrains Mono Variable', monospace",
+    "font_imports": [
+      "@import \"@fontsource-variable/manrope\";",
+      "@import \"@fontsource-variable/plus-jakarta-sans\";",
+      "@import \"@fontsource-variable/jetbrains-mono\";"
+    ],
+    "scale_px": {
+      "display": 48,
+      "h1": 36,
+      "h2": 28,
+      "h3": 20,
+      "h4": 16,
+      "body": 15,
+      "caption": 13
     },
-    "grid_modes": {
-      "kpi_grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4",
-      "bento_dashboard": "grid grid-cols-1 lg:grid-cols-12 gap-5",
-      "inspector_layout": "grid grid-cols-1 lg:grid-cols-3 gap-6",
-      "table_density": "p-0 rounded-lg border border-[#1E293B] bg-[#121824] overflow-hidden"
+    "letter_spacing": {
+      "headings": "-0.025em",
+      "body": "-0.011em",
+      "mono": "0em",
+      "labels": "0.05em"
     }
   },
-  "component_patterns": {
+  "entry_surfaces": {
+    "/": "medium-light dashboard shell — subtle tinted slate canvas with radiant card grids, gradient KPI headers, and glass top status bar",
+    "/login": "branded split login — indigo-slate aura positioning panel left, crisp medium-light credentials card right"
+  },
+  "ui_elevations_and_borders": {
+    "card": {
+      "bg": "#FFFFFF",
+      "border": "1px solid #E2E8F0",
+      "border_radius": "0.75rem",
+      "box_shadow": "0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.05)",
+      "hover_shadow": "0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05)"
+    },
     "kpi_card": {
-      "structure": "Card with top metric label, large numerical value with formatted unit, percentage change badge with trend indicator, inline sparkline (recharts AreaChart height 32px), and bottom context ticker",
-      "background": "#121824",
-      "border": "1px solid #1E293B",
-      "hover": "border-[#334155] -translate-y-0.5 transition-all duration-150"
+      "bg": "#FFFFFF",
+      "border": "1px solid #E2E8F0",
+      "border_top_accent": "3px solid transparent",
+      "box_shadow": "0 1px 3px 0 rgba(15, 23, 42, 0.04)"
     },
-    "medallion_tier_pills": {
-      "bronze": "bg-[#2A1810] text-[#FB923C] border border-[#FB923C]/30 text-xs font-mono px-2.5 py-1 rounded",
-      "silver": "bg-[#1E293B] text-[#CBD5E1] border border-[#94A3B8]/30 text-xs font-mono px-2.5 py-1 rounded",
-      "gold": "bg-[#261E08] text-[#FACC15] border border-[#FACC15]/30 text-xs font-mono px-2.5 py-1 rounded"
-    },
-    "agent_approval_card": {
-      "structure": "Header with Agent avatar + confidence score, impact severity tag (LOW / MEDIUM / HIGH), proposed SQL or Pipeline Patch diff preview, impact blast radius indicator, dual Approve (Emerald) and Reject (Rose) action buttons with mandatory audit note prompt",
-      "border": "1px solid #334155",
-      "highlight": "bg-gradient-to-r from-[#121824] to-[#182234]"
-    },
-    "evidence_tree_xai": {
-      "structure": "Hierarchical node list separating 'Observed Facts (Database Records)' from 'AI Inferred Hypotheses (Confidence %)' with direct clickable document and query references"
-    },
-    "dense_data_table": {
-      "header": "text-xs uppercase tracking-wider text-[#94A3B8] bg-[#0E131D] border-b border-[#1E293B] px-4 py-2.5 font-mono",
-      "row": "text-xs font-mono text-[#E2E8F0] border-b border-[#1E293B]/60 hover:bg-[#182234]/70 transition-colors px-4 py-2",
-      "pagination": "flex items-center justify-between px-4 py-2 bg-[#0E131D] text-xs text-[#94A3B8]"
+    "table": {
+      "header_bg": "#F8FAFC",
+      "header_text": "#475569",
+      "row_hover_bg": "#F1F5F9",
+      "row_border": "#F1F5F9"
     }
   },
-  "motion_and_micro_interactions": {
-    "principles": [
-      "Micro-feedback on all triggers: 120ms ease-out on buttons and row hovers",
-      "Live stream telemetry: subtle pulsing green/cyan indicator (animate-pulse) next to streaming rates",
-      "Page entrances: staggered fade-in via Motion for React (opacity 0->1, y: 6->0, duration: 0.25s)",
-      "Charts: smooth SVG path transition on data refresh without jarring full-reloads",
-      "Strict compliance with prefers-reduced-motion"
-    ]
+  "button_styles": {
+    "primary": "bg-gradient-to-r from-indigo-600 via-indigo-500 to-indigo-600 hover:from-indigo-700 hover:to-indigo-700 text-white shadow-sm hover:shadow transition-all duration-150 font-medium rounded-lg",
+    "secondary": "bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-medium rounded-lg",
+    "outline": "bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 hover:border-slate-400 font-medium rounded-lg shadow-2xs",
+    "ghost": "hover:bg-slate-100 text-slate-600 hover:text-slate-900 rounded-lg",
+    "destructive": "bg-red-600 hover:bg-red-700 text-white rounded-lg shadow-sm font-medium"
   },
-  "accessibility_and_contrast": {
-    "apca_target": "High readability APCA Lc > 65 for data values and Lc > 75 for body text",
-    "test_id_convention": "All interactive elements, buttons, tabs, modal triggers, KPI cards, and filter controls MUST contain kebab-case role-based `data-testid` attributes (e.g. data-testid=\"generate-synthetic-data-btn\", data-testid=\"kpi-metric-total-revenue\")",
-    "color_blind_palettes": "Never rely on color alone for pipeline/agent status. Always pair colors with distinct icons (CheckCircle, AlertTriangle, XCircle, Clock) and text labels."
+  "component_path": {
+    "css_entry": "/app/frontend/src/index.css",
+    "sidebar": "/app/frontend/src/components/Sidebar.tsx",
+    "header": "/app/frontend/src/components/Header.tsx",
+    "status_bar": "/app/frontend/src/components/StatusBar.tsx",
+    "kpi_card": "/app/frontend/src/components/KpiCard.tsx",
+    "ui_components": "/app/frontend/src/components/ui/"
+  },
+  "motion": {
+    "transition_defaults": "transition-colors duration-150 ease-out, box-shadow 150ms ease-out",
+    "sidebar_active_pill": "transition-all duration-200 ease-in-out",
+    "chart_animation_duration": 600
+  },
+  "accessibility": {
+    "minimum_contrast_ratio": "4.5:1 for body and labels, 3:1 for large display headers",
+    "focus_ring": "focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:outline-hidden",
+    "color_blindness_safe": "Status indicators combine color badge with icon and explicit text label"
   },
   "instructions_to_main_agent": [
-    "1. Replace default fonts with Sora Variable (headings) and DM Sans Variable (body) and JetBrains Mono Variable (numerical/data/code) in /app/frontend/src/index.css.",
-    "2. Configure default Dark Mode on <html> tag in /app/frontend/index.html with class='dark'.",
-    "3. Build all 12 core routed pages in /app/frontend/src/pages/ and connect them in /app/frontend/src/App.tsx with explicit <Route> entries.",
-    "4. Ensure all mock/real synthetic data flows, pipeline logs, KPI aggregations, XAI evidence trees, knowledge graph nodes, and DataOps actions work through the typed API client (/api/*).",
-    "5. Every chart component must use recharts with responsive containers, dark tooltips, and crisp stroke styling (#0284C7, #06B6D4, #10B981, #F59E0B, #F43F5E).",
-    "6. Include interactive features: Live Generation Toggle, What-If simulation sliders with instant delta calculation, Agent Approve/Reject workflow with Sonner toast feedback, and Knowledge Graph node click exploration.",
-    "7. Add data-testid to every button, filter, tab, and card."
+    "REPLACE existing near-black theme in index.css with the medium-light tokens (:root tokens should have background #F1F5F9, card #FFFFFF, foreground #0F172A).",
+    "Ensure dark class is NOT applied by default in index.html to render the requested medium-light palette.",
+    "Update sidebar background from dark void to the sleek gradient background (from #FFFFFF to #F8FAFC) with #CBD5E1 right border and indigo gradient active pill.",
+    "Update Recharts CartesianGrid strokes to #E2E8F0, tooltips to clean white panel with #CBD5E1 border, and use gradient area fills for AreaCharts.",
+    "Retain all existing functionality, layouts, routes, and data-testid attributes intact."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Keep typography crisp with Manrope for headings and Plus Jakarta Sans for body text.",
+    "Maintain high visual depth using layered borders (#E2E8F0), soft ambient shadows, and gentle linear gradients.",
+    "Ensure all data tables have clean alternating or soft hover row states (#F1F5F9) and clear table headers (#F8FAFC).",
+    "Always pair data status chips with soft background and high-contrast text (e.g. green: #DCFCE7 bg, #15803D text)."
   ]
 }

@@ -63,7 +63,7 @@ export default function Factory() {
           {draft ? (
             <div className="space-y-4">
               <div>
-                <Label className="text-xs text-slate-400">Business scenario</Label>
+                <Label className="text-xs text-slate-600">Business scenario</Label>
                 <Select value={draft.scenario} onValueChange={(v: string) => setDraft({ ...draft, scenario: v })}>
                   <SelectTrigger className="mt-1.5 w-full" data-testid="factory-scenario-select"><SelectValue>{(v) => scenarios.data?.find((s) => s.key === v)?.label ?? String(v)}</SelectValue></SelectTrigger>
                   <SelectContent>{scenarios.data?.map((s) => <SelectItem key={s.key} value={s.key} data-testid={`scenario-option-${s.key}`}>{s.label}</SelectItem>)}</SelectContent>
@@ -71,20 +71,20 @@ export default function Factory() {
                 {sc && <p className="mt-1.5 text-xs text-slate-500" data-testid="factory-scenario-description">{sc.description}</p>}
               </div>
               <div>
-                <Label className="text-xs text-slate-400">Random seed</Label>
+                <Label className="text-xs text-slate-600">Random seed</Label>
                 <Input className="mt-1.5 font-mono" value={draft.seed} onChange={(e) => setDraft({ ...draft, seed: e.target.value })} data-testid="factory-seed-input" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 {NUM_FIELDS.map((f) => (
                   <div key={f.key}>
-                    <Label className="text-xs text-slate-400">{f.label}</Label>
+                    <Label className="text-xs text-slate-600">{f.label}</Label>
                     <Input type="number" className="mt-1.5 font-mono" value={draft[f.key]} data-testid={`factory-${f.key.replace(/_/g, "-")}-input`}
                       onChange={(e) => setDraft({ ...draft, [f.key]: Number(e.target.value) })} />
-                    <p className="mt-1 font-mono text-[10px] text-slate-600">{f.hint}</p>
+                    <p className="mt-1 font-mono text-[10px] text-slate-500">{f.hint}</p>
                   </div>
                 ))}
               </div>
-              <p className="rounded border border-[#1E293B] bg-[#0E131D] px-3 py-2 font-mono text-[11px] text-slate-400" data-testid="factory-volume-estimate">≈ {fmtNum(est)} events · {est > 300000 ? "bulk batch connector → Bronze" : "event stream → Bronze"}</p>
+              <p className="rounded border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-[11px] text-slate-600" data-testid="factory-volume-estimate">≈ {fmtNum(est)} events · {est > 300000 ? "bulk batch connector → Bronze" : "event stream → Bronze"}</p>
             </div>
           ) : <Empty text="Loading configuration…" />}
         </Panel>
@@ -93,8 +93,8 @@ export default function Factory() {
           <Panel title="Continuous & scheduled generation" testId="factory-modes-panel">
             {draft && (
               <div className="grid gap-4 md:grid-cols-2">
-                <div className="rounded border border-[#1E293B] bg-[#0E131D] p-3">
-                  <div className="flex items-center justify-between"><span className="flex items-center gap-2 text-sm text-slate-100"><Radio className="size-4 text-emerald-400" />Real-time events</span>{draft.continuous.enabled && <LiveDot />}</div>
+                <div className="rounded border border-slate-200 bg-slate-50 p-3">
+                  <div className="flex items-center justify-between"><span className="flex items-center gap-2 text-sm text-slate-900"><Radio className="size-4 text-emerald-600" />Real-time events</span>{draft.continuous.enabled && <LiveDot />}</div>
                   <p className="mt-1 text-xs text-slate-500">Live orders/customers every 10s through the stream; pipelines process them each minute.</p>
                   <div className="mt-3 flex items-center gap-2">
                     <Input type="number" className="h-8 w-24 font-mono" value={draft.continuous.orders_per_minute} data-testid="factory-orders-per-minute-input"
@@ -104,15 +104,15 @@ export default function Factory() {
                       onClick={() => continuous.mutate(!draft.continuous.enabled)} disabled={continuous.isPending}>{draft.continuous.enabled ? "Stop" : "Start"}</Button>
                   </div>
                 </div>
-                <div className="rounded border border-[#1E293B] bg-[#0E131D] p-3">
-                  <label className="flex items-center gap-2 text-sm text-slate-100">
+                <div className="rounded border border-slate-200 bg-slate-50 p-3">
+                  <label className="flex items-center gap-2 text-sm text-slate-900">
                     <Checkbox checked={draft.schedule.enabled} data-testid="factory-schedule-checkbox" onCheckedChange={(c: boolean) => setDraft({ ...draft, schedule: { ...draft.schedule, enabled: c } })} />Scheduled delta runs
                   </label>
                   <div className="mt-3 grid grid-cols-2 gap-2">
                     <div><Label className="text-[10px] text-slate-500">Every (min)</Label><Input type="number" className="h-8 font-mono" value={draft.schedule.interval_minutes} data-testid="factory-schedule-interval-input" onChange={(e) => setDraft({ ...draft, schedule: { ...draft.schedule, interval_minutes: Number(e.target.value) } })} /></div>
                     <div><Label className="text-[10px] text-slate-500">Orders / run</Label><Input type="number" className="h-8 font-mono" value={draft.schedule.orders_per_run} data-testid="factory-schedule-orders-input" onChange={(e) => setDraft({ ...draft, schedule: { ...draft.schedule, orders_per_run: Number(e.target.value) } })} /></div>
                   </div>
-                  <p className="mt-2 font-mono text-[10px] text-slate-600">last: {fmtTime(draft.schedule.last_scheduled_at)} · save config to apply</p>
+                  <p className="mt-2 font-mono text-[10px] text-slate-500">last: {fmtTime(draft.schedule.last_scheduled_at)} · save config to apply</p>
                 </div>
               </div>
             )}
@@ -124,11 +124,11 @@ export default function Factory() {
               <tbody>{runs.data?.map((r) => {
                 const pct = r.progress.events_total ? Math.round((r.progress.events_done / r.progress.events_total) * 100) : r.status === "completed" ? 100 : 0;
                 return (
-                  <tr key={r.id} data-testid="factory-run-row" className="transition-colors hover:bg-[#182234]/70">
-                    <td className={tdCls}>{r.id.slice(0, 8)}<div className="text-[10px] text-slate-600">{fmtTime(r.created_at)}</div></td>
+                  <tr key={r.id} data-testid="factory-run-row" className="transition-colors hover:bg-indigo-50/70">
+                    <td className={tdCls}>{r.id.slice(0, 8)}<div className="text-[10px] text-slate-500">{fmtTime(r.created_at)}</div></td>
                     <td className={tdCls}>{r.kind}</td>
-                    <td className={tdCls}>{r.config.scenario}<div className="max-w-[140px] truncate text-[10px] text-slate-600">{r.seed ?? "live"}</div></td>
-                    <td className={tdCls}><div className="h-1.5 w-24 overflow-hidden rounded bg-[#1E293B]"><div className="h-full bg-sky-500 transition-[width] duration-500" style={{ width: `${pct}%` }} /></div><div className="mt-1 text-[10px] text-slate-500">{fmtNum(r.stats.events ?? r.progress.events_done)} ev · {r.ingestion_path ?? r.progress.stage}</div></td>
+                    <td className={tdCls}>{r.config.scenario}<div className="max-w-[140px] truncate text-[10px] text-slate-500">{r.seed ?? "live"}</div></td>
+                    <td className={tdCls}><div className="h-1.5 w-24 overflow-hidden rounded bg-slate-100"><div className="h-full bg-gradient-to-r from-indigo-500 to-sky-400 transition-[width] duration-500" style={{ width: `${pct}%` }} /></div><div className="mt-1 text-[10px] text-slate-500">{fmtNum(r.stats.events ?? r.progress.events_done)} ev · {r.ingestion_path ?? r.progress.stage}</div></td>
                     <td className={tdCls}><StatusBadge status={r.status} testId="factory-run-status" /></td>
                     <td className={tdCls}>{["queued", "running"].includes(r.status) && <Button size="xs" variant="ghost" data-testid="factory-run-cancel-btn" onClick={() => cancel.mutate(r.id)}><XCircle className="size-3.5" /></Button>}</td>
                   </tr>

@@ -1,24 +1,21 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { ClerkProvider, useAuth } from "@clerk/react";
-import { dark } from "@clerk/ui/themes";
 import { setTokenGetter } from "@/lib/api";
 
-// Brand Clerk once: styles sign-in, sign-up and the user menu (dark app ⇒ Clerk dark theme).
+// Brand Clerk once: styles sign-in, sign-up and the user menu in the light indigo theme.
 const appearance = {
-  theme: dark,
   variables: {
-    colorPrimary: "#0284C7",
+    colorPrimary: "#4F46E5",
     colorPrimaryForeground: "#FFFFFF",
-    colorBackground: "#121824",
-    colorForeground: "#F1F5F9",
-    colorInput: "#0E131D",
-    colorInputForeground: "#F1F5F9",
-    colorBorder: "#334155",
-    fontFamily: "'DM Sans Variable', sans-serif",
-    borderRadius: "0.5rem",
+    colorBackground: "#FFFFFF",
+    colorForeground: "#0F172A",
+    colorInput: "#F8FAFC",
+    colorInputForeground: "#0F172A",
+    colorBorder: "#CBD5E1",
+    fontFamily: "'Plus Jakarta Sans Variable', sans-serif",
+    borderRadius: "0.625rem",
   },
-  captcha: { theme: "dark" as const },
 };
 
 interface ClerkConfig { enabled: boolean; publishable_key: string; proxy_url: string }
@@ -70,7 +67,7 @@ export default function ClerkAuthProvider({ children }: { children: ReactNode })
     return <p data-testid="auth-unavailable" style={{ padding: 24 }}>Sign-in is unavailable right now. Refresh the page to try again.</p>;
   if (!config)
     return (
-      <div className="flex min-h-svh items-center justify-center bg-[#0B0E14]" data-testid="auth-loading">
+      <div className="flex min-h-svh items-center justify-center " data-testid="auth-loading">
         <span className="font-mono text-xs uppercase tracking-[0.2em] text-slate-500">Initializing DATAFORGE…</span>
       </div>
     );

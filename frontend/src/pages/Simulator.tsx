@@ -39,12 +39,12 @@ export default function Simulator() {
           <div className="space-y-4">
             {LEVERS.map((l) => (
               <div key={l.key}>
-                <div className="flex justify-between text-xs"><span className="text-slate-300">{l.label}</span><span className="font-mono text-sky-300" data-testid={`sim-value-${l.key}`}>{params[l.key]} {l.unit}</span></div>
+                <div className="flex justify-between text-xs"><span className="text-slate-700">{l.label}</span><span className="font-mono text-indigo-700" data-testid={`sim-value-${l.key}`}>{params[l.key]} {l.unit}</span></div>
                 <input type="range" min={l.min} max={l.max} step={l.step} value={params[l.key]} data-testid={`sim-slider-${l.key}`} className="mt-1.5 w-full accent-sky-500"
                   onChange={(e) => setParams({ ...params, [l.key]: Number(e.target.value) })} />
               </div>
             ))}
-            <div className="flex items-center gap-2"><span className="text-xs text-slate-400">Horizon</span><Input type="number" className="h-8 w-20 font-mono" value={horizon} data-testid="sim-horizon-input" onChange={(e) => setHorizon(Number(e.target.value))} /><span className="text-xs text-slate-500">days</span></div>
+            <div className="flex items-center gap-2"><span className="text-xs text-slate-600">Horizon</span><Input type="number" className="h-8 w-20 font-mono" value={horizon} data-testid="sim-horizon-input" onChange={(e) => setHorizon(Number(e.target.value))} /><span className="text-xs text-slate-500">days</span></div>
             <Button className="w-full" data-testid="sim-run-btn" disabled={run.isPending} onClick={() => run.mutate()}>{run.isPending ? "Simulating…" : "Run simulation"}</Button>
           </div>
         </Panel>
@@ -64,12 +64,12 @@ export default function Simulator() {
               </LineChart></ResponsiveContainer></div>
             </Panel>
             <div className="grid gap-5 md:grid-cols-2">
-              <Panel title="Driver contributions" testId="sim-drivers-panel">{sim.drivers.map((d) => <div key={d.name} className="flex justify-between border-b border-[#1E293B]/60 py-1.5 text-xs"><span className="text-slate-300">{d.name}<span className="ml-1 text-slate-600">{d.detail}</span></span><span className={`font-mono ${d.contribution_pct >= 0 ? "text-emerald-300" : "text-rose-300"}`}>{fmtDelta(d.contribution_pct)}</span></div>)}</Panel>
+              <Panel title="Driver contributions" testId="sim-drivers-panel">{sim.drivers.map((d) => <div key={d.name} className="flex justify-between border-b border-slate-100 py-1.5 text-xs"><span className="text-slate-700">{d.name}<span className="ml-1 text-slate-500">{d.detail}</span></span><span className={`font-mono ${d.contribution_pct >= 0 ? "text-emerald-700" : "text-rose-700"}`}>{fmtDelta(d.contribution_pct)}</span></div>)}</Panel>
               <Panel title="Model card" subtitle="What is fitted vs assumed" testId="sim-model-card">
-                <p className="font-mono text-[11px] text-slate-300">elasticity {sim.model_card.elasticity} · {sim.model_card.elasticity_fitted_from_data ? "fitted" : "assumed"}</p>
-                <p className="font-mono text-[11px] text-slate-300">delay→cancel {sim.model_card.delay_cancel_sensitivity} · {sim.model_card.delay_response_fitted_from_data ? "fitted" : "assumed"}</p>
+                <p className="font-mono text-[11px] text-slate-700">elasticity {sim.model_card.elasticity} · {sim.model_card.elasticity_fitted_from_data ? "fitted" : "assumed"}</p>
+                <p className="font-mono text-[11px] text-slate-700">delay→cancel {sim.model_card.delay_cancel_sensitivity} · {sim.model_card.delay_response_fitted_from_data ? "fitted" : "assumed"}</p>
                 <p className="font-mono text-[11px] text-slate-500">baseline window {sim.model_card.baseline_window_days} days</p>
-                <ul className="mt-2 list-disc space-y-1 pl-4 text-[11px] text-amber-200/80">{sim.model_card.assumptions.map((a) => <li key={a}>{a}</li>)}</ul>
+                <ul className="mt-2 list-disc space-y-1 pl-4 text-[11px] text-amber-800">{sim.model_card.assumptions.map((a) => <li key={a}>{a}</li>)}</ul>
               </Panel>
             </div>
           </> : <Empty text="Set the levers and run a simulation." testId="sim-empty" />}

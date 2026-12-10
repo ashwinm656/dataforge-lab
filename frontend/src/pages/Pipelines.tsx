@@ -36,13 +36,13 @@ export default function Pipelines() {
           { k: "gold", label: "Gold · daily marts", value: ov.data?.layer_rows.gold, sub: "KPIs, 360, scorecards" },
         ].map((s, i, arr) => (
           <div key={s.k} className="flex flex-1 items-center gap-3">
-            <div className="relative flex-1 overflow-hidden rounded-lg border border-[#1E293B] bg-[#121824] p-4" data-testid={`flow-stage-${s.k}`}>
+            <div className="relative flex-1 overflow-hidden rounded-lg border border-slate-200 bg-white p-4" data-testid={`flow-stage-${s.k}`}>
               <span className="absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-sky-500/10 to-transparent animate-forge-scan" />
-              {s.k === "stream" ? <span className="font-mono text-[10px] uppercase text-sky-400">stream</span> : <TierPill layer={s.k} />}
-              <p className="mt-2 font-mono text-2xl font-semibold text-slate-50">{fmtNum(s.value)}</p>
-              <p className="text-xs text-slate-400">{s.label}</p><p className="font-mono text-[10px] text-slate-600">{s.sub}</p>
+              {s.k === "stream" ? <span className="font-mono text-[10px] uppercase text-indigo-600">stream</span> : <TierPill layer={s.k} />}
+              <p className="mt-2 font-mono text-2xl font-semibold text-slate-900">{fmtNum(s.value)}</p>
+              <p className="text-xs text-slate-600">{s.label}</p><p className="font-mono text-[10px] text-slate-500">{s.sub}</p>
             </div>
-            {i < arr.length - 1 && <ArrowRight className="hidden size-4 shrink-0 text-slate-600 lg:block" />}
+            {i < arr.length - 1 && <ArrowRight className="hidden size-4 shrink-0 text-slate-500 lg:block" />}
           </div>
         ))}
       </div>
@@ -53,13 +53,13 @@ export default function Pipelines() {
             <thead><tr>{["Dataset", "Rows", "Complete", "Unique", "Valid", "Ref. integrity", "Score"].map((h) => <th key={h} className={thCls}>{h}</th>)}</tr></thead>
             <tbody>{checks.map((c) => (
               <tr key={c.dataset} data-testid="quality-check-row"><td className={tdCls}>{c.dataset}</td><td className={tdCls}>{fmtNum(c.rows)}</td><td className={tdCls}>{fmtPct(c.completeness)}</td><td className={tdCls}>{fmtPct(c.uniqueness)}</td><td className={tdCls}>{fmtPct(c.validity)}</td><td className={tdCls}>{fmtPct(c.referential_integrity)}</td>
-                <td className={tdCls}><span className={c.overall_score >= 0.97 ? "text-emerald-300" : c.overall_score >= 0.9 ? "text-amber-300" : "text-rose-300"}>{c.overall_score.toFixed(3)}</span></td></tr>
+                <td className={tdCls}><span className={c.overall_score >= 0.97 ? "text-emerald-700" : c.overall_score >= 0.9 ? "text-amber-700" : "text-rose-700"}>{c.overall_score.toFixed(3)}</span></td></tr>
             ))}</tbody></table></div> : <Empty text="Run a pipeline to compute quality checks." />}
         </Panel>
         <Panel className="xl:col-span-5" title="Stream topics" subtitle="Retained events per topic" testId="stream-topics-panel">
           {stream.data?.topics.map((t) => {
             const max = Math.max(...(stream.data?.topics.map((x) => x.count) ?? [1]));
-            return <div key={t._id} className="mb-2"><div className="flex justify-between font-mono text-[11px]"><span className="text-slate-300">{t._id}</span><span className="text-slate-500">{fmtNum(t.count)}</span></div><div className="mt-1 h-1.5 rounded bg-[#1E293B]"><div className="h-full rounded bg-cyan-500" style={{ width: `${(t.count / max) * 100}%` }} /></div></div>;
+            return <div key={t._id} className="mb-2"><div className="flex justify-between font-mono text-[11px]"><span className="text-slate-700">{t._id}</span><span className="text-slate-500">{fmtNum(t.count)}</span></div><div className="mt-1 h-1.5 rounded bg-slate-100"><div className="h-full rounded bg-gradient-to-r from-indigo-500 to-sky-400" style={{ width: `${(t.count / max) * 100}%` }} /></div></div>;
           })}
         </Panel>
       </div>
@@ -68,7 +68,7 @@ export default function Pipelines() {
         <div className="overflow-x-auto"><table className="w-full">
           <thead><tr>{["Run", "Trigger", "Mode", "Bronze rows", "Silver orders", "Quarantined", "Gold days", "Quality", "Duration", "Status"].map((h) => <th key={h} className={thCls}>{h}</th>)}</tr></thead>
           <tbody>{ov.data?.latest_runs.map((r) => (
-            <tr key={r.id} data-testid="pipeline-run-row" className="hover:bg-[#182234]/70"><td className={tdCls}>{r.id.slice(0, 8)}<div className="text-[10px] text-slate-600">{fmtTime(r.started_at)}</div></td><td className={tdCls}>{r.trigger}</td><td className={tdCls}>{r.mode}</td>
+            <tr key={r.id} data-testid="pipeline-run-row" className="hover:bg-indigo-50/70"><td className={tdCls}>{r.id.slice(0, 8)}<div className="text-[10px] text-slate-500">{fmtTime(r.started_at)}</div></td><td className={tdCls}>{r.trigger}</td><td className={tdCls}>{r.mode}</td>
               <td className={tdCls}>{fmtNum(r.layers.bronze?.rows_landed)}</td><td className={tdCls}>{fmtNum(r.layers.silver?.orders)}</td><td className={tdCls}>{fmtNum(r.layers.silver?.quarantined)}</td><td className={tdCls}>{fmtNum(r.layers.gold?.dates_written)}</td>
               <td className={tdCls}>{r.quality.overall_score ?? "—"}</td><td className={tdCls}>{r.duration_ms != null ? `${(r.duration_ms / 1000).toFixed(1)}s` : "—"}</td><td className={tdCls}><StatusBadge status={r.status} /></td></tr>
           ))}</tbody></table></div>
@@ -77,12 +77,12 @@ export default function Pipelines() {
       <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-2">
         <Panel title="Dataset catalog" testId="dataset-catalog-panel">
           {ov.data?.datasets.map((d) => (
-            <div key={d.id} className="flex items-center justify-between border-b border-[#1E293B]/60 py-1.5 text-xs" data-testid="dataset-row"><span className="flex items-center gap-2"><TierPill layer={d.layer} /><span className="font-mono text-slate-300">{d.name}</span>{d.status === "degraded" && <StatusBadge status="degraded" />}</span><span className="font-mono text-slate-500">{fmtNum(d.row_count)} rows</span></div>
+            <div key={d.id} className="flex items-center justify-between border-b border-slate-100 py-1.5 text-xs" data-testid="dataset-row"><span className="flex items-center gap-2"><TierPill layer={d.layer} /><span className="font-mono text-slate-700">{d.name}</span>{d.status === "degraded" && <StatusBadge status="degraded" />}</span><span className="font-mono text-slate-500">{fmtNum(d.row_count)} rows</span></div>
           ))}
         </Panel>
         <Panel title="Quarantine" subtitle="Rows rejected by quality gates, with reasons" testId="quarantine-panel">
           {quarantine.data?.length ? quarantine.data.map((q) => (
-            <div key={q.id} className="border-b border-[#1E293B]/60 py-1.5 font-mono text-[11px]" data-testid="quarantine-row"><span className="text-rose-300">{q.reason}</span> <span className="text-slate-500">· {q.topic} · {q.entity_id.slice(0, 18)} · {fmtTime(q.at)}</span></div>
+            <div key={q.id} className="border-b border-slate-100 py-1.5 font-mono text-[11px]" data-testid="quarantine-row"><span className="text-rose-700">{q.reason}</span> <span className="text-slate-500">· {q.topic} · {q.entity_id.slice(0, 18)} · {fmtTime(q.at)}</span></div>
           )) : <Empty text="No quarantined rows — try the 'Data Quality Degradation' scenario or inject a fault in Governance." />}
         </Panel>
       </div>

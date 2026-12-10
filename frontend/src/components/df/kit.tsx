@@ -10,16 +10,19 @@ export const fmtPct = (v: number | null | undefined, digits = 1) => (v == null ?
 export const fmtDelta = (v: number | null | undefined) => (v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(1)}%`);
 export const fmtTime = (v: string | null | undefined) => (v ? new Date(v).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "—");
 
-export const CHART = { blue: "#0284C7", cyan: "#06B6D4", green: "#10B981", amber: "#F59E0B", rose: "#F43F5E", indigo: "#6366F1", grid: "#1E293B", axis: "#64748B" };
-export const tooltipStyle = { background: "#0E131D", border: "1px solid #334155", borderRadius: 6, fontSize: 12, color: "#E2E8F0" };
+// Light-surface chart palette (keys kept stable for every page).
+export const CHART = { blue: "#4F46E5", cyan: "#0EA5E9", green: "#10B981", amber: "#F59E0B", rose: "#EC4899", indigo: "#8B5CF6", grid: "#E2E8F0", axis: "#64748B" };
+export const tooltipStyle = { background: "#FFFFFF", border: "1px solid #CBD5E1", borderRadius: 10, fontSize: 12, color: "#0F172A", boxShadow: "0 8px 20px -6px rgba(15,23,42,0.15)" };
 
 export function PageHeader({ eyebrow, title, description, actions }: { eyebrow: string; title: string; description: string; actions?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between animate-forge-rise">
+    <div className="mb-7 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between animate-forge-rise">
       <div className="max-w-3xl">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-sky-400">{eyebrow}</p>
-        <h1 className="mt-1 text-3xl font-semibold text-slate-50 lg:text-[34px]" data-testid="page-title">{title}</h1>
-        <p className="mt-2 text-sm text-slate-400">{description}</p>
+        <p className="inline-flex items-center gap-2 rounded-full border border-indigo-200/70 bg-white/70 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-indigo-700 backdrop-blur">
+          <span className="size-1.5 rounded-full bg-gradient-to-br from-indigo-500 to-sky-400" />{eyebrow}
+        </p>
+        <h1 className="mt-3 text-3xl font-bold text-slate-900 lg:text-[34px]" data-testid="page-title">{title}</h1>
+        <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{description}</p>
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
@@ -28,31 +31,39 @@ export function PageHeader({ eyebrow, title, description, actions }: { eyebrow: 
 
 export function Panel({ title, subtitle, actions, children, className, testId }: { title?: string; subtitle?: string; actions?: ReactNode; children: ReactNode; className?: string; testId?: string }) {
   return (
-    <section data-testid={testId} className={cn("rounded-lg border border-[#1E293B] bg-[#121824] animate-forge-rise", className)}>
+    <section data-testid={testId} className={cn("df-card animate-forge-rise hover:shadow-[var(--shadow-card-hover)]", className)}>
       {(title || actions) && (
-        <header className="flex items-start justify-between gap-3 border-b border-[#1E293B] px-4 py-3">
+        <header className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-3.5">
           <div>
-            {title && <h3 className="text-sm font-semibold text-slate-100">{title}</h3>}
+            {title && <h3 className="text-[15px] font-bold text-slate-900">{title}</h3>}
             {subtitle && <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>}
           </div>
           {actions}
         </header>
       )}
-      <div className="p-4">{children}</div>
+      <div className="p-5">{children}</div>
     </section>
   );
 }
 
-export function StatCard({ label, value, delta, hint, testId, accent = "sky" }: { label: string; value: string; delta?: number | null; hint?: string; testId: string; accent?: "sky" | "emerald" | "amber" | "rose" }) {
-  const bar = { sky: "bg-sky-500", emerald: "bg-emerald-500", amber: "bg-amber-500", rose: "bg-rose-500" }[accent];
+const ACCENT = {
+  sky: { bar: "from-indigo-500 to-sky-400", glow: "from-indigo-500/10" },
+  emerald: { bar: "from-emerald-500 to-teal-300", glow: "from-emerald-500/10" },
+  amber: { bar: "from-amber-500 to-yellow-300", glow: "from-amber-500/10" },
+  rose: { bar: "from-rose-500 to-pink-300", glow: "from-rose-500/10" },
+};
+
+export function StatCard({ label, value, delta, hint, testId, accent = "sky" }: { label: string; value: string; delta?: number | null; hint?: string; testId: string; accent?: keyof typeof ACCENT }) {
+  const a = ACCENT[accent];
   return (
-    <div data-testid={testId} className="group relative overflow-hidden rounded-lg border border-[#1E293B] bg-[#121824] p-4 transition-[border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-[#334155]">
-      <span className={cn("absolute left-0 top-0 h-full w-[3px]", bar)} />
-      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">{label}</p>
-      <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-slate-50" data-testid={`${testId}-value`}>{value}</p>
+    <div data-testid={testId} className="df-card group relative overflow-hidden p-5 hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-hover)]">
+      <span className={cn("absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r", a.bar)} />
+      <span className={cn("pointer-events-none absolute -right-10 -top-10 size-32 rounded-full bg-gradient-to-br to-transparent blur-2xl", a.glow)} />
+      <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">{label}</p>
+      <p className="mt-2 font-heading text-[26px] font-bold tracking-tight text-slate-900" data-testid={`${testId}-value`}>{value}</p>
       <div className="mt-1.5 flex items-center gap-2 text-xs">
         {delta != null && (
-          <span className={cn("font-mono", delta >= 0 ? "text-emerald-400" : "text-rose-400")}>{fmtDelta(delta)}</span>
+          <span className={cn("rounded-full px-1.5 py-0.5 font-semibold", delta >= 0 ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700")}>{fmtDelta(delta)}</span>
         )}
         {hint && <span className="text-slate-500">{hint}</span>}
       </div>
@@ -61,11 +72,11 @@ export function StatCard({ label, value, delta, hint, testId, accent = "sky" }: 
 }
 
 const STATUS_STYLE: Record<string, { cls: string; icon: typeof Info }> = {
-  ok: { cls: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300", icon: CheckCircle2 },
-  warn: { cls: "border-amber-500/30 bg-amber-500/10 text-amber-300", icon: AlertTriangle },
-  bad: { cls: "border-rose-500/30 bg-rose-500/10 text-rose-300", icon: XCircle },
-  pending: { cls: "border-sky-500/30 bg-sky-500/10 text-sky-300", icon: Clock },
-  info: { cls: "border-slate-500/30 bg-slate-500/10 text-slate-300", icon: Info },
+  ok: { cls: "border-emerald-200 bg-emerald-50 text-emerald-700", icon: CheckCircle2 },
+  warn: { cls: "border-amber-200 bg-amber-50 text-amber-700", icon: AlertTriangle },
+  bad: { cls: "border-rose-200 bg-rose-50 text-rose-700", icon: XCircle },
+  pending: { cls: "border-indigo-200 bg-indigo-50 text-indigo-700", icon: Clock },
+  info: { cls: "border-slate-200 bg-slate-50 text-slate-600", icon: Info },
 };
 const STATUS_MAP: Record<string, keyof typeof STATUS_STYLE> = {
   completed: "ok", healthy: "ok", executed: "ok", resolved: "ok", recovered: "ok", succeeded: "ok", delivered: "ok", investigated: "ok", noop: "info",
@@ -79,7 +90,7 @@ export function StatusBadge({ status, testId }: { status: string; testId?: strin
   const s = STATUS_STYLE[STATUS_MAP[status] ?? "info"];
   const Icon = s.icon;
   return (
-    <span data-testid={testId} className={cn("inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider", s.cls)}>
+    <span data-testid={testId} className={cn("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide", s.cls)}>
       <Icon className="size-3" aria-hidden />
       {status.replace(/_/g, " ")}
     </span>
@@ -87,17 +98,20 @@ export function StatusBadge({ status, testId }: { status: string; testId?: strin
 }
 
 export function TierPill({ layer }: { layer: string }) {
-  const cls = layer === "bronze" ? "bg-[#2A1810] text-[#FB923C] border-[#FB923C]/30" : layer === "silver" ? "bg-[#1E293B] text-[#CBD5E1] border-[#94A3B8]/30" : layer === "gold" ? "bg-[#261E08] text-[#FACC15] border-[#FACC15]/30" : "bg-slate-800 text-slate-300 border-slate-600";
-  return <span className={cn("rounded border px-2 py-0.5 font-mono text-[10px] uppercase", cls)}>{layer}</span>;
+  const cls = layer === "bronze" ? "bg-gradient-to-r from-orange-100 to-amber-50 text-orange-800 border-orange-200"
+    : layer === "silver" ? "bg-gradient-to-r from-slate-200 to-slate-50 text-slate-700 border-slate-300"
+    : layer === "gold" ? "bg-gradient-to-r from-amber-200 to-yellow-50 text-amber-800 border-amber-300"
+    : "bg-slate-100 text-slate-700 border-slate-200";
+  return <span className={cn("rounded-full border px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wide", cls)}>{layer}</span>;
 }
 
 export function Empty({ text, testId }: { text: string; testId?: string }) {
-  return <p data-testid={testId} className="rounded border border-dashed border-[#1E293B] px-4 py-6 text-center text-xs text-slate-500">{text}</p>;
+  return <p data-testid={testId} className="rounded-lg border border-dashed border-slate-300 bg-slate-50/70 px-4 py-6 text-center text-xs text-slate-500">{text}</p>;
 }
 
 export function LiveDot() {
-  return <span className="inline-block size-2 rounded-full bg-emerald-400 animate-forge-pulse" aria-hidden />;
+  return <span className="inline-block size-2 rounded-full bg-emerald-500 animate-forge-pulse" aria-hidden />;
 }
 
-export const thCls = "px-3 py-2 text-left font-mono text-[10px] uppercase tracking-wider text-slate-500 bg-[#0E131D] border-b border-[#1E293B]";
-export const tdCls = "px-3 py-2 font-mono text-xs text-slate-200 border-b border-[#1E293B]/60";
+export const thCls = "px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-500 bg-slate-50 border-b border-slate-200";
+export const tdCls = "px-3 py-2.5 text-[13px] text-slate-700 border-b border-slate-100";

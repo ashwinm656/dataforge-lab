@@ -2,20 +2,22 @@ import { SignIn, SignUp } from "@clerk/react";
 
 function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="grid min-h-svh bg-[#0B0E14] lg:grid-cols-[1.1fr_1fr]">
-      <div className="relative hidden overflow-hidden border-r border-[#1E293B] p-12 lg:flex lg:flex-col lg:justify-between" style={{ background: "linear-gradient(180deg, rgba(11,14,20,0.92) 0%, rgba(18,24,36,0.98) 100%)" }}>
-        <div className="flex items-center gap-3">
-          <div className="grid size-9 place-items-center rounded-md bg-sky-600 font-heading font-bold text-white">DF</div>
-          <span className="font-heading text-lg font-semibold tracking-wide text-slate-50">DATAFORGE</span>
+    <div className="grid min-h-svh lg:grid-cols-[1.1fr_1fr]">
+      <div className="relative hidden overflow-hidden p-12 text-white lg:flex lg:flex-col lg:justify-between"
+        style={{ background: "radial-gradient(700px 400px at 90% 10%, rgba(56,189,248,0.35), transparent 60%), linear-gradient(140deg, #312E81 0%, #4338CA 45%, #4F46E5 70%, #0EA5E9 120%)" }}>
+        <div className="pointer-events-none absolute inset-0 opacity-[0.12]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)", backgroundSize: "44px 44px" }} />
+        <div className="relative flex items-center gap-3">
+          <div className="grid size-10 place-items-center rounded-xl bg-white/15 font-heading font-extrabold ring-1 ring-white/30 backdrop-blur">DF</div>
+          <span className="font-heading text-lg font-extrabold tracking-tight">DATAFORGE</span>
         </div>
-        <div className="max-w-lg">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-sky-400">Enterprise Data Simulation & Intelligence System</p>
-          <h1 className="mt-4 text-[44px] font-semibold leading-[1.05] tracking-[-0.03em] text-slate-50">An enterprise that generates, processes and explains its own data.</h1>
-          <p className="mt-5 text-sm leading-relaxed text-slate-400">Synthetic data factory → event stream → Bronze / Silver / Gold pipelines → digital twin, what-if simulation, explainable AI, knowledge graph, self-evolving ML and approval-gated DataOps agents.</p>
+        <div className="relative max-w-lg">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-indigo-100">Enterprise Data Simulation & Intelligence System</p>
+          <h1 className="mt-4 text-[44px] font-extrabold leading-[1.06]">An enterprise that generates, processes and explains its own data.</h1>
+          <p className="mt-5 text-[15px] leading-relaxed text-indigo-100/90">Synthetic data factory → event stream → Bronze / Silver / Gold pipelines → digital twin, what-if simulation, explainable AI, knowledge graph, self-evolving ML and approval-gated DataOps agents.</p>
         </div>
-        <div className="grid grid-cols-3 gap-4 font-mono text-[11px] text-slate-500">
+        <div className="relative grid grid-cols-3 gap-3 text-xs">
           {["Factory", "Medallion", "Intelligence"].map((t, i) => (
-            <div key={t} className="border-t border-[#1E293B] pt-3"><span className="text-sky-400">0{i + 1}</span> {t}</div>
+            <div key={t} className="rounded-xl bg-white/10 p-3 ring-1 ring-white/20 backdrop-blur"><span className="font-bold text-sky-200">0{i + 1}</span> <span className="font-medium">{t}</span></div>
           ))}
         </div>
       </div>

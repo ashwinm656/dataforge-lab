@@ -26,6 +26,10 @@ const NAV = [
   ] },
 ];
 
+const Logo = ({ size = "size-9" }: { size?: string }) => (
+  <div className={cn("grid place-items-center rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-500 to-sky-400 font-heading text-sm font-extrabold text-white shadow-[0_6px_16px_-6px_rgba(79,70,229,0.6)]", size)}>DF</div>
+);
+
 function Shell() {
   const stream = useQuery({ queryKey: ["stream"], queryFn: () => apiGet<StreamStatus>("/pipelines/stream"), refetchInterval: 5000 });
   const pending = useQuery({ queryKey: ["actions", "pending_approval"], queryFn: () => apiGet<AgentAction[]>("/dataops/actions?status=pending_approval"), refetchInterval: 10000 });
@@ -33,61 +37,65 @@ function Shell() {
   const lag = stream.data?.consumer_lag ?? 0;
 
   return (
-    <div className="flex min-h-svh bg-[#0B0E14] text-slate-200">
-      <aside className="sticky top-0 hidden h-svh w-[248px] shrink-0 flex-col border-r border-[#1E293B] bg-[#0E131D] lg:flex" data-testid="sidebar">
-        <div className="flex items-center gap-2.5 px-5 py-5">
-          <div className="grid size-8 place-items-center rounded-md bg-sky-600 font-heading text-sm font-bold text-white">DF</div>
+    <div className="flex min-h-svh text-slate-700">
+      <aside className="sticky top-0 hidden h-svh w-[260px] shrink-0 flex-col border-r border-slate-200 lg:flex" style={{ background: "var(--grad-sidebar)" }} data-testid="sidebar">
+        <div className="flex items-center gap-3 px-5 py-5">
+          <Logo />
           <div>
-            <p className="font-heading text-sm font-semibold tracking-wide text-slate-50">DATAFORGE</p>
-            <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">Data Simulation & Intelligence</p>
+            <p className="font-heading text-[15px] font-extrabold tracking-tight text-slate-900">DATAFORGE</p>
+            <p className="text-[10.5px] font-medium text-slate-500">Data Simulation & Intelligence</p>
           </div>
         </div>
         <nav className="flex-1 overflow-y-auto px-3 pb-4">
           {NAV.map((sec) => (
-            <div key={sec.title} className="mt-4">
-              <p className="px-2 pb-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-slate-600">{sec.title}</p>
+            <div key={sec.title} className="mt-5">
+              <p className="px-3 pb-2 text-[10.5px] font-bold uppercase tracking-[0.1em] text-slate-400">{sec.title}</p>
               {sec.items.map((it) => (
                 <NavLink key={it.path} to={it.path} end={it.path === "/"} data-testid={`nav-item-${it.id}`}
-                  className={({ isActive }) => cn("group flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] transition-colors duration-150",
-                    isActive ? "bg-[#182234] text-slate-50 shadow-[inset_2px_0_0_#0284C7]" : "text-slate-400 hover:bg-[#121824] hover:text-slate-200")}>
-                  <it.icon className="size-4 shrink-0" aria-hidden />
-                  <span className="flex-1">{it.name}</span>
-                  {it.id === "dataops" && pendingCount > 0 && (
-                    <span className="rounded bg-amber-500/15 px-1.5 font-mono text-[10px] text-amber-300" data-testid="nav-pending-badge">{pendingCount}</span>
-                  )}
+                  className={({ isActive }) => cn("group mb-0.5 flex items-center gap-3 rounded-lg px-3 py-2 text-[13.5px] font-medium transition-[background-color,color,box-shadow] duration-200",
+                    isActive ? "bg-gradient-to-r from-indigo-600 to-indigo-500 text-white shadow-[0_6px_14px_-6px_rgba(79,70,229,0.55)]" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900")}>
+                  {({ isActive }) => (<>
+                    <it.icon className={cn("size-4 shrink-0", isActive ? "text-white" : "text-slate-400 group-hover:text-indigo-600")} aria-hidden />
+                    <span className="flex-1">{it.name}</span>
+                    {it.id === "dataops" && pendingCount > 0 && (
+                      <span className={cn("rounded-full px-1.5 text-[10.5px] font-bold", isActive ? "bg-white/25 text-white" : "bg-amber-100 text-amber-800")} data-testid="nav-pending-badge">{pendingCount}</span>
+                    )}
+                  </>)}
                 </NavLink>
               ))}
             </div>
           ))}
         </nav>
+        <div className="m-3 rounded-xl border border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-sky-50 p-3.5" data-testid="sidebar-stream-card">
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-800"><LiveDot />Event stream</div>
+          <p className="mt-1 text-[11.5px] text-slate-500">{fmtNum(stream.data?.events_total)} events · lag {fmtNum(lag)}</p>
+        </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center gap-4 border-b border-[#1E293B]/80 bg-[#0B0E14]/85 px-4 py-3 backdrop-blur-xl lg:px-8" data-testid="topbar">
-          <div className="flex items-center gap-2 lg:hidden">
-            <div className="grid size-7 place-items-center rounded bg-sky-600 text-xs font-bold text-white">DF</div>
-          </div>
-          <div className="flex items-center gap-2 text-xs" data-testid="system-status">
+        <header className="sticky top-0 z-30 flex items-center gap-4 border-b border-slate-200/80 bg-white/75 px-4 py-3 backdrop-blur-xl lg:px-8" data-testid="topbar">
+          <div className="flex items-center gap-2 lg:hidden"><Logo size="size-8" /></div>
+          <div className="flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs" data-testid="system-status">
             <LiveDot />
-            <span className="font-mono uppercase tracking-wider text-emerald-300">{lag > 0 ? "Streaming" : "Healthy"}</span>
+            <span className="font-semibold text-emerald-700">{lag > 0 ? "Streaming" : "All systems healthy"}</span>
           </div>
-          <div className="hidden items-center gap-4 font-mono text-[11px] text-slate-400 md:flex">
-            <span data-testid="topbar-events-total">events {fmtNum(stream.data?.events_total)}</span>
-            <span data-testid="topbar-consumer-lag">lag {fmtNum(lag)}</span>
+          <div className="hidden items-center gap-2 text-xs text-slate-500 md:flex">
+            <span className="rounded-full bg-slate-100 px-2.5 py-1" data-testid="topbar-events-total">Events <b className="font-semibold text-slate-800">{fmtNum(stream.data?.events_total)}</b></span>
+            <span className="rounded-full bg-slate-100 px-2.5 py-1" data-testid="topbar-consumer-lag">Lag <b className="font-semibold text-slate-800">{fmtNum(lag)}</b></span>
           </div>
           <div className="ml-auto flex items-center gap-3">
             {pendingCount > 0 && (
-              <NavLink to="/dataops" data-testid="topbar-pending-approvals" className="rounded border border-amber-500/30 bg-amber-500/10 px-2 py-1 font-mono text-[11px] text-amber-300 transition-colors hover:bg-amber-500/20">
+              <NavLink to="/dataops" data-testid="topbar-pending-approvals" className="rounded-full border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 px-3 py-1 text-xs font-semibold text-amber-800 transition-shadow hover:shadow-sm">
                 {pendingCount} pending approval{pendingCount > 1 ? "s" : ""}
               </NavLink>
             )}
             <div data-testid="user-menu"><UserButton /></div>
           </div>
         </header>
-        <nav className="flex gap-1 overflow-x-auto border-b border-[#1E293B] px-3 py-2 lg:hidden" data-testid="mobile-nav">
+        <nav className="flex gap-1 overflow-x-auto border-b border-slate-200 bg-white/70 px-3 py-2 lg:hidden" data-testid="mobile-nav">
           {NAV.flatMap((s) => s.items).map((it) => (
             <NavLink key={it.path} to={it.path} end={it.path === "/"} data-testid={`mobile-nav-${it.id}`}
-              className={({ isActive }) => cn("whitespace-nowrap rounded px-2.5 py-1.5 text-xs", isActive ? "bg-[#182234] text-white" : "text-slate-400")}>{it.name}</NavLink>
+              className={({ isActive }) => cn("whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium", isActive ? "bg-gradient-to-r from-indigo-600 to-indigo-500 text-white" : "text-slate-600 hover:bg-slate-100")}>{it.name}</NavLink>
           ))}
         </nav>
         <main className="flex-1 px-4 py-6 lg:px-8 lg:py-8"><Outlet /></main>

@@ -35,8 +35,8 @@ export default function Xai() {
           <Panel title="Anomaly queue" testId="anomaly-queue-panel">
             <div className="max-h-[420px] space-y-2 overflow-y-auto">
               {anomalies.data?.map((a) => (
-                <div key={a.id} className="rounded border border-[#1E293B] bg-[#0E131D] p-2.5" data-testid="anomaly-item">
-                  <div className="flex items-center justify-between"><span className="font-mono text-xs text-slate-100">{a.metric} · {a.date}</span><StatusBadge status={a.severity} /></div>
+                <div key={a.id} className="rounded border border-slate-200 bg-slate-50 p-2.5" data-testid="anomaly-item">
+                  <div className="flex items-center justify-between"><span className="font-mono text-xs text-slate-900">{a.metric} · {a.date}</span><StatusBadge status={a.severity} /></div>
                   <p className="mt-1 font-mono text-[11px] text-slate-500">{a.direction} · value {a.value} vs ≈{a.expected_median} · z {a.score}</p>
                   <div className="mt-2 flex items-center justify-between"><StatusBadge status={a.status} /><Button size="xs" variant="outline" data-testid="anomaly-investigate-btn" disabled={investigate.isPending} onClick={() => investigate.mutate(a.id)}>Investigate</Button></div>
                 </div>
@@ -45,7 +45,7 @@ export default function Xai() {
             </div>
           </Panel>
           <Panel title="Past investigations" testId="investigations-panel">
-            {invs.data?.map((i) => <button key={i.id} type="button" data-testid="investigation-item" onClick={() => { setSelected(i.id); setNarrative(""); }} className="block w-full border-b border-[#1E293B]/60 py-1.5 text-left text-xs transition-colors hover:text-sky-300"><span className="font-mono text-slate-300">{i.metric} · {i.date}</span><span className="block truncate text-slate-500">{i.top_hypothesis}</span></button>)}
+            {invs.data?.map((i) => <button key={i.id} type="button" data-testid="investigation-item" onClick={() => { setSelected(i.id); setNarrative(""); }} className="block w-full border-b border-slate-100 py-1.5 text-left text-xs transition-colors hover:text-indigo-700"><span className="font-mono text-slate-700">{i.metric} · {i.date}</span><span className="block truncate text-slate-500">{i.top_hypothesis}</span></button>)}
           </Panel>
         </div>
         <div className="xl:col-span-8">
@@ -53,22 +53,22 @@ export default function Xai() {
             <div className="space-y-5" data-testid="investigation-workspace">
               <Panel title={`Investigation · ${d.metric} on ${d.date}`} subtitle={`${d.affected_record_count} affected records · ${fmtTime(d.created_at)}`}
                 actions={<Button size="sm" data-testid="xai-explain-btn" disabled={explain.isPending} onClick={() => explain.mutate(d.id)}><Sparkles className="mr-1.5 size-4" />{explain.isPending ? "Explaining…" : "AI explanation"}</Button>}>
-                <h4 className="mb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-400">Observed facts · database records</h4>
+                <h4 className="mb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-600">Observed facts · database records</h4>
                 <ul className="space-y-2" data-testid="xai-facts">{d.facts.map((f, i) => (
-                  <li key={i} className="rounded border border-emerald-500/20 bg-emerald-500/5 p-2.5 text-xs">
-                    <p className="text-slate-200">{f.fact}</p><p className="mt-0.5 font-mono text-[10px] text-slate-500">source: {f.source}</p>
-                    {f.regions && <p className="mt-1 font-mono text-[10px] text-slate-400">{f.regions.map((r) => `${r.region} ${r.vs_window_avg_pct > 0 ? "+" : ""}${r.vs_window_avg_pct}%`).join(" · ")}</p>}
-                    {f.sample_ids && <p className="mt-1 truncate font-mono text-[10px] text-slate-600">ids: {f.sample_ids.slice(0, 4).join(", ")}…</p>}
+                  <li key={i} className="rounded border border-emerald-200 bg-emerald-50/60 p-2.5 text-xs">
+                    <p className="text-slate-800">{f.fact}</p><p className="mt-0.5 font-mono text-[10px] text-slate-500">source: {f.source}</p>
+                    {f.regions && <p className="mt-1 font-mono text-[10px] text-slate-600">{f.regions.map((r) => `${r.region} ${r.vs_window_avg_pct > 0 ? "+" : ""}${r.vs_window_avg_pct}%`).join(" · ")}</p>}
+                    {f.sample_ids && <p className="mt-1 truncate font-mono text-[10px] text-slate-500">ids: {f.sample_ids.slice(0, 4).join(", ")}…</p>}
                   </li>))}</ul>
-                <h4 className="mb-2 mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-amber-400">AI-inferred hypotheses · not facts</h4>
+                <h4 className="mb-2 mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-amber-600">AI-inferred hypotheses · not facts</h4>
                 <ul className="space-y-2" data-testid="xai-hypotheses">{d.hypotheses.map((h) => (
-                  <li key={h.hypothesis} className="rounded border border-amber-500/20 bg-amber-500/5 p-2.5 text-xs">
-                    <div className="flex justify-between"><span className="text-slate-200">{h.hypothesis}</span><span className="font-mono text-amber-300">{Math.round(h.confidence * 100)}%</span></div>
+                  <li key={h.hypothesis} className="rounded border border-amber-200 bg-amber-50/60 p-2.5 text-xs">
+                    <div className="flex justify-between"><span className="text-slate-800">{h.hypothesis}</span><span className="font-mono text-amber-700">{Math.round(h.confidence * 100)}%</span></div>
                     <p className="mt-0.5 text-[11px] text-slate-500">basis: {h.basis} {h.evidence.length > 0 && `· evidence: ${h.evidence.join(", ")}`}</p>
                   </li>))}</ul>
               </Panel>
               <Panel title="AI narrative" subtitle="Generated strictly from the evidence above" testId="xai-narrative-panel">
-                {text ? <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-300" data-testid="xai-narrative-text">{text}</p> : <Empty text="Press 'AI explanation' to generate a diagnosis." />}
+                {text ? <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700" data-testid="xai-narrative-text">{text}</p> : <Empty text="Press 'AI explanation' to generate a diagnosis." />}
               </Panel>
             </div>
           ) : <Empty text="Pick an anomaly and press Investigate." testId="investigation-empty" />}

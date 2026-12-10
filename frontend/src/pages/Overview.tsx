@@ -55,8 +55,8 @@ export default function Overview() {
         <Panel className="xl:col-span-5" title="Event → impact feed" subtitle="Business events and the KPIs / entities they moved" testId="twin-events-panel">
           <ul className="max-h-56 space-y-2 overflow-y-auto pr-1">
             {(live.data?.events ?? []).slice(0, 14).map((e) => (
-              <li key={e.id} className="rounded border border-[#1E293B] bg-[#0E131D] px-3 py-2" data-testid="twin-event-item">
-                <div className="flex items-center justify-between gap-2"><span className="text-xs font-medium text-slate-100">{e.title}</span><StatusBadge status={e.severity} /></div>
+              <li key={e.id} className="rounded border border-slate-200 bg-slate-50 px-3 py-2" data-testid="twin-event-item">
+                <div className="flex items-center justify-between gap-2"><span className="text-xs font-medium text-slate-900">{e.title}</span><StatusBadge status={e.severity} /></div>
                 <p className="mt-0.5 font-mono text-[11px] text-slate-500">{e.effect}</p>
               </li>
             ))}
@@ -68,17 +68,17 @@ export default function Overview() {
       <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-3">
         <Panel title="Inventory at risk" subtitle={`${k?.low_stock_count ?? 0} SKUs below reorder point`} testId="twin-low-stock-panel">
           {eh?.low_stock.length ? eh.low_stock.map((p) => (
-            <div key={p.id} className="flex justify-between border-b border-[#1E293B]/60 py-1.5 text-xs"><span className="truncate pr-2 text-slate-300">{p.name}</span><span className="font-mono text-amber-300">{p.stock_level}/{p.reorder_point}</span></div>
+            <div key={p.id} className="flex justify-between border-b border-slate-100 py-1.5 text-xs"><span className="truncate pr-2 text-slate-700">{p.name}</span><span className="font-mono text-amber-700">{p.stock_level}/{p.reorder_point}</span></div>
           )) : <Empty text="No stock risk." />}
         </Panel>
         <Panel title="Supplier risk" subtitle="On-time rate below 80%" testId="twin-supplier-risk-panel">
           {eh?.risky_suppliers.length ? eh.risky_suppliers.map((s) => (
-            <div key={s.id} className="flex justify-between border-b border-[#1E293B]/60 py-1.5 text-xs"><span className="truncate pr-2 text-slate-300">{s.name}</span><span className="font-mono text-rose-300">{fmtPct(s.on_time_rate)}</span></div>
+            <div key={s.id} className="flex justify-between border-b border-slate-100 py-1.5 text-xs"><span className="truncate pr-2 text-slate-700">{s.name}</span><span className="font-mono text-rose-700">{fmtPct(s.on_time_rate)}</span></div>
           )) : <Empty text="All suppliers above 80% on-time." />}
         </Panel>
         <Panel title="Top customers" subtitle="Customer-360 revenue leaders" testId="twin-top-customers-panel">
           {eh?.top_customers.map((c) => (
-            <div key={c.customer_id} className="flex justify-between border-b border-[#1E293B]/60 py-1.5 text-xs"><span className="truncate pr-2 text-slate-300">{c.name} <span className="text-slate-600">· {c.segment}</span></span><span className="font-mono text-emerald-300">{fmtMoney(c.revenue)}</span></div>
+            <div key={c.customer_id} className="flex justify-between border-b border-slate-100 py-1.5 text-xs"><span className="truncate pr-2 text-slate-700">{c.name} <span className="text-slate-500">· {c.segment}</span></span><span className="font-mono text-emerald-700">{fmtMoney(c.revenue)}</span></div>
           ))}
         </Panel>
       </div>
@@ -87,7 +87,7 @@ export default function Overview() {
         <div className="overflow-x-auto"><table className="w-full">
           <thead><tr><th className={thCls}>Order</th><th className={thCls}>Date</th><th className={thCls}>Region</th><th className={thCls}>Status</th><th className={thCls}>Total</th></tr></thead>
           <tbody>{eh?.recent_orders.map((o) => (
-            <tr key={o.id} className="transition-colors hover:bg-[#182234]/70"><td className={tdCls}>{o.id.slice(0, 13)}…</td><td className={tdCls}>{fmtTime(o.order_date)}</td><td className={tdCls}>{o.region}</td><td className={tdCls}><StatusBadge status={o.status} /></td><td className={tdCls}>{fmtMoney(o.total_amount, false)}</td></tr>
+            <tr key={o.id} className="transition-colors hover:bg-indigo-50/70"><td className={tdCls}>{o.id.slice(0, 13)}…</td><td className={tdCls}>{fmtTime(o.order_date)}</td><td className={tdCls}>{o.region}</td><td className={tdCls}><StatusBadge status={o.status} /></td><td className={tdCls}>{fmtMoney(o.total_amount, false)}</td></tr>
           ))}</tbody>
         </table></div>
       </Panel>
