@@ -1,15 +1,20 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "@/lib/recharts";
-import { RefreshCw } from "lucide-react";
+import { FileDown, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { apiGet, apiPost, errorMessage } from "@/lib/api";
+import { apiDownload, apiGet, apiPost, errorMessage } from "@/lib/api";
 import type { TwinLive } from "@/lib/types";
 import { CHART, Empty, LiveDot, PageHeader, Panel, StatCard, StatusBadge, fmtMoney, fmtNum, fmtPct, fmtTime, tdCls, thCls, tooltipStyle } from "@/components/df/kit";
 
 export default function Overview() {
   const qc = useQueryClient();
   const live = useQuery({ queryKey: ["twin"], queryFn: () => apiGet<TwinLive>("/twin/live"), refetchInterval: 15000 });
+  const report = useMutation({
+    mutationFn: () => apiDownload("/reports/executive.pdf", "dataforge-executive-report.pdf"),
+    onSuccess: () => toast.success("Executive report downloaded"),
+    onError: (e) => toast.error(`Report failed: ${errorMessage(e)}`),
+  });
   const tick = useMutation({
     mutationFn: () => apiPost<{ ticked: boolean; tick: number | null }>("/twin/tick"),
     onSuccess: (r) => { toast.success(r.ticked ? `Twin advanced to tick ${r.tick}` : "No data to tick yet"); void qc.invalidateQueries({ queryKey: ["twin"] }); },
@@ -23,7 +28,7 @@ export default function Overview() {
     <div>
       <PageHeader eyebrow="Autonomous Enterprise Digital Twin" title="Live enterprise overview"
         description="A continuously evolving virtual enterprise built only from generated platform data. Each twin tick re-reads Gold metrics, records KPI moves and links business events to the entities they affect."
-        actions={<Button data-testid="twin-tick-btn" onClick={() => tick.mutate()} disabled={tick.isPending}><RefreshCw className="mr-1.5 size-4" />{tick.isPending ? "Ticking…" : "Advance twin"}</Button>} />
+        actions={<><Button variant="outline" data-testid="executive-report-btn" onClick={() => report.mutate()} disabled={report.isPending}><FileDown className="mr-1.5 size-4" />{report.isPending ? "Preparing…" : "Executive report"}</Button><Button data-testid="twin-tick-btn" onClick={() => tick.mutate()} disabled={tick.isPending}><RefreshCw className="mr-1.5 size-4" />{tick.isPending ? "Ticking…" : "Advance twin"}</Button></>} />
 
       <div className="mb-3 flex items-center gap-2 font-mono text-[11px] text-slate-500" data-testid="twin-tick-info">
         <LiveDot /> tick #{live.data?.latest_tick?.tick ?? "—"} · {fmtTime(live.data?.latest_tick?.at)} · last 7 completed days to {k?.latest_date ?? "—"}

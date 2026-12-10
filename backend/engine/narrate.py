@@ -35,7 +35,7 @@ async def stream_narrative(system: str, prompt: str, fallback: str, max_tokens: 
             api_key=key,
             session_id=f"dataforge-{uuid.uuid4()}",
             system_message=system,
-        ).with_model(MODEL_PROVIDER, MODEL_NAME).with_params(max_tokens=max_tokens, temperature=0.2)
+        ).with_model(MODEL_PROVIDER, MODEL_NAME).with_params(max_tokens=max(max_tokens, 4000))  # reasoning model: needs headroom beyond the visible text; default temperature only
         got_any = False
         async for ev in chat.stream_message(UserMessage(text=prompt)):
             if isinstance(ev, TextDelta):

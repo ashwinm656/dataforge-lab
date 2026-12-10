@@ -24,7 +24,7 @@ export function PageHeader({ eyebrow, title, description, actions }: { eyebrow: 
         <h1 className="mt-3 text-3xl font-bold text-slate-900 lg:text-[34px]" data-testid="page-title">{title}</h1>
         <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{description}</p>
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+      {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
     </div>
   );
 }

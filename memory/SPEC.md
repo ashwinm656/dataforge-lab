@@ -40,3 +40,9 @@ Emergent-managed Clerk, email + password. No roles. Credentials: memory/test_cre
 ## Known limitations / deviations
 - Kafka/Spark are implemented as in-pod equivalents (capped-collection stream + pandas medallion) per user choice; no cloud deployment manifests yet.
 - Simulator falls back to documented elasticity/delay assumptions when history shows no significant relation (flagged in model card).
+
+## Executive report (PDF)
+- Overview page → "Executive report" button (`executive-report-btn`) → `GET /api/reports/executive.pdf` (auth required; 401 otherwise), downloaded via `apiDownload()` in `frontend/src/lib/api.ts`.
+- Built server-side in `backend/engine/report.py` (reportlab) from persisted data only: 7-day KPIs vs prior 7 days (same definition as the twin), 30-day Gold daily revenue chart, latest twin tick + 8 recent twin events, inventory-at-risk and supplier-risk tables, pipeline layer row counts, 24h run stats (no-op watermark checks excluded from run counts), latest run quality gates, and recent runs.
+- Executive summary: LLM-written (Emergent key) using only the report's figures, with a deterministic fallback; the PDF labels which one was used.
+- LLM note (`engine/narrate.py`): the model rejects a custom temperature and spends tokens on reasoning, so every narrative call gets max_tokens ≥ 4000 and the default temperature.

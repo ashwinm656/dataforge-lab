@@ -54,6 +54,22 @@ async function request<T>(method: string, path: string, body?: JsonBody): Promis
   return (await res.json()) as T;
 }
 
+// Authenticated file download (e.g. PDF reports): fetches the blob and saves it with the server's filename.
+export async function apiDownload(path: string, fallbackName: string): Promise<void> {
+  const res = await fetch(`${BASE}${path}`, { headers: await authHeaders() });
+  if (!res.ok) throw new ApiError(res.status, await res.json().catch(() => null));
+  const blob = await res.blob();
+  const match = /filename="([^"]+)"/.exec(res.headers.get("Content-Disposition") ?? "");
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = match?.[1] ?? fallbackName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 // Server-sent-events POST (AI narratives). Calls onDelta per chunk; resolves when done.
 export async function apiStream(path: string, onDelta: (text: string) => void): Promise<void> {
   const res = await fetch(`${BASE}${path}`, { method: "POST", headers: await authHeaders() });

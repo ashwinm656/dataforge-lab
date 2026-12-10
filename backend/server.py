@@ -103,13 +103,14 @@ from routers.graph import router as graph_router  # noqa: E402
 from routers.mllab import router as mllab_router  # noqa: E402
 from routers.dataops import router as dataops_router  # noqa: E402
 from routers.ops import router as ops_router  # noqa: E402
+from routers.reports import router as reports_router  # noqa: E402
 from fastapi import Depends  # noqa: E402
 from clerk_auth import require_user  # noqa: E402
 
 # Every DATAFORGE data route requires a signed-in operator (Clerk session).
 _auth = [Depends(require_user)]
 for _r in (factory_router, pipelines_router, twin_router, analytics_router, simulator_router,
-           xai_router, graph_router, mllab_router, dataops_router, ops_router):
+           xai_router, graph_router, mllab_router, dataops_router, ops_router, reports_router):
     api_router.include_router(_r, dependencies=_auth)
 
 app.include_router(clerk_router)  # /api/clerk/config and /api/__clerk/*
