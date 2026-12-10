@@ -154,20 +154,24 @@ async def _quarantine(rows: list[dict], topic: str, reason: str, run_id: str, la
 
 
 def _quality_check(name: str, df: pd.DataFrame, critical: list[str],
-                   validity: pd.Series | None, refs: pd.Series | None) -> dict:
-    if len(df) == 0:
-        return {"dataset": name, "rows": 0, "completeness": 0.0, "uniqueness": 0.0,
-                "validity": 0.0, "referential_integrity": 0.0, "overall_score": 0.0}
+                   validity: pd.Series | None, refs: pd.Series | None, rejected: int = 0) -> dict:
+    """Score a dataset batch. `rejected` = rows of this batch already quarantined, so validity is measured
+    against everything that arrived (kept + quarantined), not only the survivors."""
+    total = len(df) + rejected
+    empty = {"dataset": name, "rows": int(len(df)), "rejected": int(rejected), "completeness": 0.0, "uniqueness": 0.0,
+             "validity": 0.0, "referential_integrity": 0.0, "overall_score": 0.0}
+    if total == 0 or len(df) == 0:
+        return empty
     completeness = float(df[critical].notna().mean().mean()) if critical else 1.0
     uniqueness = float(1.0 - df["id"].duplicated().mean()) if "id" in df else 1.0
-    val = float(validity.mean()) if validity is not None and len(validity) else 1.0
+    valid_kept = float(validity.sum()) if validity is not None and len(validity) else float(len(df))
+    val = valid_kept / total
     ref = float(refs.mean()) if refs is not None and len(refs) else 1.0
     for v in (completeness, uniqueness, val, ref):
         if np.isnan(v):
-            return {"dataset": name, "rows": int(len(df)), "completeness": 0.0, "uniqueness": 0.0,
-                    "validity": 0.0, "referential_integrity": 0.0, "overall_score": 0.0}
+            return empty
     overall = round(0.3 * completeness + 0.2 * uniqueness + 0.25 * val + 0.25 * ref, 4)
-    return {"dataset": name, "rows": int(len(df)), "completeness": round(completeness, 4),
+    return {"dataset": name, "rows": int(len(df)), "rejected": int(rejected), "completeness": round(completeness, 4),
             "uniqueness": round(uniqueness, 4), "validity": round(val, 4),
             "referential_integrity": round(ref, 4), "overall_score": overall}
 
@@ -196,7 +200,7 @@ async def _silver_dims(by_topic: dict[str, list[dict]], run_id: str) -> dict:
         if topic == "products":
             product_ids = {d["id"] for d in docs}
         checks.append(_quality_check(f"silver_{topic}", good, ["id", "name"],
-                                     valid.loc[good.index], None))
+                                     valid.loc[good.index], None, rejected=len(bad)))
     return {"checks": checks, "quarantined": quarantined, "product_ids": product_ids}
 
 
@@ -313,9 +317,9 @@ async def _silver_orders(by_topic: dict[str, list[dict]], run_id: str,
         checks.append(_quality_check(
             "silver_orders", odf, ["id", "customer_id", "order_date", "status", "total_amount"],
             odf["total_amount"].notna() & odf["customer_id"].notna(),
-            odf["customer_id"].isin(customer_ids or set())))
+            odf["customer_id"].isin(customer_ids or set()), rejected=quarantined))
     else:
-        checks.append(_quality_check("silver_orders", odf, ["id"], None, None))
+        checks.append(_quality_check("silver_orders", odf, ["id"], None, None, rejected=quarantined))
     idf = pd.DataFrame(flat_items)
     if not idf.empty:
         checks.append(_quality_check(
@@ -439,7 +443,7 @@ async def _gold(orders_df: pd.DataFrame, full: bool) -> dict:
         {"$lookup": {"from": "silver_products", "localField": "product_id", "foreignField": "id",
                      "as": "product"}},
         {"$unwind": "$product"},
-        {"$group": {"_id": {"product": "$product_id", "category": "$product.category"},
+        {"$group": {"_id": {"category": "$product.category"},  # one row per category: sum of all its products
                     "revenue": {"$sum": "$line_total"}}},
     ]
     cat_rows = await db.silver_order_items.aggregate(cat_pipeline).to_list(100_000)
@@ -655,7 +659,7 @@ async def _run_pipeline(trigger: str, full: bool) -> dict:
                                      "suppliers_scored": gold_res.get("suppliers_scored", 0)}
 
         all_checks = run_doc["layers"]["silver"]["checks"]
-        scored = [c for c in all_checks if c["rows"] > 0]
+        scored = [c for c in all_checks if c["rows"] > 0 or c.get("rejected", 0) > 0]
         overall = round(sum(c["overall_score"] for c in scored) / len(scored), 4) if scored else None
         run_doc["quality"] = {"checks": all_checks, "overall_score": overall}
 
