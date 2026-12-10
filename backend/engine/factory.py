@@ -174,7 +174,7 @@ async def produce_continuous_batch() -> int:
     product_refs = await db.silver_products.find(
         {}, {"id": 1, "unit_price": 1, "unit_cost": 1}).sort("unit_price", -1).limit(300).to_list(300)
     scenario_key = cfg.get("scenario", "baseline")
-    gen = EnterpriseGenerator(GenConfig(scenario=scenario_key, seed=f"{cfg.get('seed', '42')}-live"))
+    gen = EnterpriseGenerator(GenConfig(scenario=scenario_key, seed=f"{cfg.get('seed', '42')}-live-{uuid.uuid4().hex[:12]}"))  # unique per batch: no id collisions
     batch = gen.generate_live_batch(
         [{**p, "unit_price": float(p.get("unit_price", 10))} for p in product_refs],
         n_orders=max(2, min(120, opm // 2)))

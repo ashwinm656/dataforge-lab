@@ -630,11 +630,17 @@ async def _run_pipeline(trigger: str, full: bool) -> dict:
         run_doc["layers"]["bronze"] = bronze_stats
 
         dim_res = await _silver_dims(by_topic, run_id)
-        product_ids = dim_res["product_ids"]
+        # validate against ALL known products, not only those landed in this batch
+        product_ids = dim_res["product_ids"] | {p["id"] async for p in db.silver_products.find({}, {"id": 1})}
         cust_ids = {c["id"] async for c in db.silver_customers.find({}, {"id": 1})}
         order_res = await _silver_orders(by_topic, run_id, cust_ids, product_ids)
         orders_df = order_res["orders_df"]
         order_ids = set(orders_df["id"]) if not orders_df.empty else set()
+        # shipments/payments may arrive in a later batch than their order: resolve against silver too
+        ref_ids = {ev["payload"].get("order_id") for t in ("shipments", "payments") for ev in by_topic.get(t, [])}
+        ref_ids = {r for r in ref_ids if r} - order_ids
+        if ref_ids:
+            order_ids |= {o["id"] async for o in db.silver_orders.find({"id": {"$in": list(ref_ids)}}, {"id": 1})}
         logi_res = await _silver_logistics(by_topic, run_id, order_ids)
 
         run_doc["layers"]["silver"] = {
